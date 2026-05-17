@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TinyTots – Premium Baby Products</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Nunito:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+<div class="bg-decorations" aria-hidden="true">
+  <div class="deco deco-star s1">✦</div>
+  <div class="deco deco-star s2">✦</div>
+  <div class="deco deco-cloud c1">☁</div>
+  <div class="deco deco-cloud c2">☁</div>
+  <div class="deco deco-heart h1">♡</div>
+  <div class="deco deco-moon">🌙</div>
+</div>
+
+<!-- NAVBAR -->
+<header class="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="logo">
+      <span class="logo-icon">🍼</span>
+      <span class="logo-text">TinyTots</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#categories">Categories</a>
+      <a href="#products">Shop</a>
+      <a href="admin.html" class="admin-link">Admin</a>
+    </nav>
+    <div class="nav-actions">
+      <div id="navGuest" class="nav-user-area">
+        <button class="user-nav-btn" onclick="openAuthModal('login')">Sign In</button>
+        <button class="user-nav-btn signup-nav-btn" onclick="openAuthModal('register')">Sign Up</button>
+      </div>
+      <div id="navUser" class="nav-user-area" style="display:none">
+        <div class="user-avatar-wrap" id="userAvatarWrap">
+          <div class="user-avatar" id="userAvatar">U</div>
+          <div class="user-dropdown" id="userDropdown">
+            <div class="dropdown-name" id="dropdownName">My Account</div>
+            <button onclick="openMyOrders()">📦 My Orders</button>
+            <button onclick="openSettings()">⚙️ Settings</button>
+            <button onclick="logoutUser()" class="logout-item">🚪 Logout</button>
+          </div>
+        </div>
+      </div>
+      <button class="cart-btn" id="cartToggle" aria-label="Open cart">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-content">
+    <p class="hero-tag">✦ Lovingly curated for little ones ✦</p>
+    <h1 class="hero-title">Everything Your<br/><em>Little Star</em><br/>Deserves</h1>
+    <p class="hero-sub">Premium baby products crafted with love, safety, and softness in mind.</p>
+    <a href="#products" class="btn-primary">Shop Now <span>→</span></a>
+  </div>
+  <div class="hero-illustration" aria-hidden="true">
+    <div class="hero-blob"></div>
+    <div class="hero-teddy">🧸</div>
+    <div class="floating-items">
+      <span class="fi fi1">🍼</span>
+      <span class="fi fi2">⭐</span>
+      <span class="fi fi3">🌸</span>
+      <span class="fi fi4">🦆</span>
+      <span class="fi fi5">💫</span>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="categories" id="categories">
+  <div class="section-header">
+    <h2>Shop by <em>Category</em></h2>
+    <p>Discover our collections made for every little moment</p>
+  </div>
+  <div class="cat-grid">
+    <button class="cat-card active" data-cat="All"><span class="cat-icon">🌟</span><span>All Items</span></button>
+    <button class="cat-card" data-cat="Dresses"><span class="cat-icon">👗</span><span>Dresses</span></button>
+    <button class="cat-card" data-cat="Shoes"><span class="cat-icon">👟</span><span>Shoes</span></button>
+    <button class="cat-card" data-cat="Toys"><span class="cat-icon">🧸</span><span>Toys</span></button>
+    <button class="cat-card" data-cat="Feeding"><span class="cat-icon">🍼</span><span>Feeding</span></button>
+    <button class="cat-card" data-cat="Accessories"><span class="cat-icon">🎀</span><span>Accessories</span></button>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products-section" id="products">
+  <div class="section-header">
+    <h2>Our <em>Collection</em></h2>
+    <p>Every item chosen with tiny hearts in mind</p>
+  </div>
+  <div class="products-grid" id="productsGrid">
+    <div class="loading-spinner"><div class="spinner"></div><p>Loading adorable items…</p></div>
+  </div>
+</section>
+
+<!-- FEATURES STRIP -->
+<section class="features-strip">
+  <div class="feature"><span>🚚</span><div><strong>Free Shipping</strong><p>On orders above ₹499</p></div></div>
+  <div class="feature"><span>🛡️</span><div><strong>Safe & Certified</strong><p>BIS approved products</p></div></div>
+  <div class="feature"><span>↩️</span><div><strong>Easy Returns</strong><p>7-day hassle-free return</p></div></div>
+  <div class="feature"><span>💬</span><div><strong>24/7 Support</strong><p>Always here for you</p></div></div>
+</section>
+
+<!-- CART DRAWER -->
+<div class="cart-overlay" id="cartOverlay"></div>
+<aside class="cart-drawer" id="cartDrawer">
+  <div class="cart-header">
+    <h3>🛒 Your Cart</h3>
+    <button class="close-cart" id="closeCart">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <div class="empty-cart"><span>🛍️</span><p>Your cart is empty</p><small>Add some adorable items!</small></div>
+  </div>
+  <div class="cart-footer" id="cartFooter" style="display:none">
+    <div class="cart-total"><span>Total:</span><strong id="cartTotal">₹0</strong></div>
+    <button class="btn-primary checkout-btn" id="checkoutBtn">Proceed to Checkout →</button>
+  </div>
+</aside>
+
+<!-- AUTH MODAL -->
+<div class="modal-overlay" id="authOverlay">
+  <div class="modal auth-modal">
+    <button class="modal-close" id="closeAuth">✕</button>
+    <div id="loginTab">
+      <div class="modal-icon">🍼</div>
+      <h2>Welcome Back!</h2>
+      <p class="modal-sub">Sign in to your TinyTots account</p>
+      <div class="auth-tabs">
+        <button class="auth-tab active" onclick="switchTab('login')">Login</button>
+        <button class="auth-tab" onclick="switchTab('register')">Register</button>
+      </div>
+      <div class="checkout-form">
+        <div class="form-group"><label>Email</label><input type="email" id="loginEmail" placeholder="you@example.com" /></div>
+        <div class="form-group"><label>Password</label><input type="password" id="loginPassword" placeholder="••••••••" /></div>
+        <p class="auth-error" id="loginError"></p>
+        <button class="btn-primary place-order-btn" id="loginBtn" onclick="loginUser()">Sign In →</button>
+      </div>
+    </div>
+    <div id="registerTab" style="display:none">
+      <div class="modal-icon">✨</div>
+      <h2>Create Account</h2>
+      <p class="modal-sub">Join TinyTots for a magical experience</p>
+      <div class="auth-tabs">
+        <button class="auth-tab" onclick="switchTab('login')">Login</button>
+        <button class="auth-tab active" onclick="switchTab('register')">Register</button>
+      </div>
+      <div class="checkout-form">
+        <div class="form-group"><label>Full Name</label><input type="text" id="regName" placeholder="e.g. Priya Sharma" /></div>
+        <div class="form-group"><label>Email</label><input type="email" id="regEmail" placeholder="you@example.com" /></div>
+        <div class="form-group"><label>Phone</label><input type="tel" id="regPhone" placeholder="e.g. 9876543210" /></div>
+        <div class="form-group"><label>Password</label><input type="password" id="regPassword" placeholder="min 6 characters" /></div>
+        <p class="auth-error" id="registerError"></p>
+        <button class="btn-primary place-order-btn" id="registerBtn" onclick="registerUser()">Create Account →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CHECKOUT MODAL -->
+<div class="modal-overlay" id="checkoutOverlay">
+  <div class="modal checkout-modal">
+    <button class="modal-close" id="closeCheckout">✕</button>
+    <div class="modal-icon">📦</div>
+    <h2>Almost There!</h2>
+    <p class="modal-sub">Fill in your details to place the order</p>
+    <div class="checkout-form">
+      <div class="form-group"><label>Full Name</label><input type="text" id="custName" placeholder="e.g. Priya Sharma" /></div>
+      <div class="form-group"><label>Phone Number</label><input type="tel" id="custPhone" placeholder="e.g. 9876543210" /></div>
+      <div class="form-group"><label>Delivery Address</label><textarea id="custAddress" placeholder="Enter your full address including pincode" rows="3"></textarea></div>
+      <button class="btn-primary place-order-btn" id="placeOrderBtn">🎉 Place Order</button>
+    </div>
+  </div>
+</div>
+
+<!-- ORDER SUCCESS MODAL -->
+<div class="modal-overlay" id="successOverlay">
+  <div class="modal success-modal">
+    <div class="success-animation">🎊</div>
+    <h2>Order Placed!</h2>
+    <p>Your order has been placed successfully.<br/>We'll deliver it with lots of love! 💕</p>
+    <button class="btn-primary" onclick="closeSuccess()">Continue Shopping</button>
+  </div>
+</div>
+
+<!-- MY ORDERS MODAL -->
+<div class="modal-overlay" id="myOrdersOverlay">
+  <div class="modal myorders-modal">
+    <button class="modal-close" onclick="document.getElementById('myOrdersOverlay').classList.remove('open')">✕</button>
+    <div class="modal-icon">📦</div>
+    <h2>My Orders</h2>
+    <p class="modal-sub">Track all your TinyTots purchases</p>
+    <div id="myOrdersList" class="my-orders-list">
+      <div class="no-data"><div class="spinner" style="margin:0 auto 1rem"></div><p>Loading…</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- USER SETTINGS MODAL -->
+<div class="modal-overlay" id="settingsOverlay">
+  <div class="modal settings-modal">
+    <button class="modal-close" onclick="document.getElementById('settingsOverlay').classList.remove('open')">✕</button>
+    <div class="modal-icon">⚙️</div>
+    <h2>Account Settings</h2>
+    <p class="modal-sub">Update your profile details</p>
+    <div class="checkout-form">
+      <div class="settings-avatar-section">
+        <div class="settings-avatar" id="settingsAvatar">U</div>
+        <div class="settings-avatar-name" id="settingsAvatarName">User</div>
+      </div>
+      <div class="form-group"><label>Full Name</label><input type="text" id="settingsName" placeholder="Your full name" /></div>
+      <div class="form-group"><label>Email <span style="color:var(--text-light);font-size:0.75rem">(read-only)</span></label><input type="email" id="settingsEmail" placeholder="your@email.com" readonly style="opacity:0.6;cursor:not-allowed" /></div>
+      <div class="form-group"><label>Phone</label><input type="tel" id="settingsPhone" placeholder="Phone number" /></div>
+      <div class="form-group"><label>Default Delivery Address</label><textarea id="settingsAddress" rows="3" placeholder="Your default delivery address"></textarea></div>
+      <div class="settings-divider">Change Password</div>
+      <div class="form-group"><label>New Password <span style="color:var(--text-light);font-size:0.75rem">(leave blank to keep current)</span></label><input type="password" id="settingsPassword" placeholder="New password (min 6 chars)" /></div>
+      <p class="auth-error" id="settingsError"></p>
+      <p class="auth-success" id="settingsSuccess"></p>
+      <button class="btn-primary place-order-btn" onclick="saveSettings()">Save Changes ✓</button>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <span class="logo-icon">🍼</span>
+      <span class="logo-text">TinyTots</span>
+      <p>Made with love for little ones.</p>
+    </div>
+    <p class="footer-copy">© 2025 TinyTots. All rights reserved.</p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
